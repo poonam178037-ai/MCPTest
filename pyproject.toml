@@ -1,0 +1,29 @@
+[project]
+name = "github-cicd-mcp"
+version = "1.0.0"
+description = "MCP server that connects AI assistants to GitHub Actions CI/CD pipelines"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "mcp>=2.3,<3",
+    "httpx2>=2.10",
+    "pydantic>=2.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "anyio>=4.9"]
+
+[project.scripts]
+github-cicd-mcp = "github_cicd_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/github_cicd_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
